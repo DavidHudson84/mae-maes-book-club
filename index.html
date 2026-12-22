@@ -108,5 +108,5 @@ if(!CAN){msg.textContent="Ordering opens soon, so this order wasn't sent.";retur
 const b=F.querySelector('.btn');b.disabled=true;msg.textContent='Sending your order...';let r;
 try{r=await(await fetch(API,{method:'POST',body:new FormData(F),signal:AbortSignal.timeout(90000)})).json()}catch{r={error:"We couldn't send that. Check your internet, refresh the page and try again."}}
 b.disabled=false;if(!r.ok){msg.textContent=r.error||"That didn't send. Try again.";return}
-F.reset();clears.forEach(c=>c());$('type').value="Book, full front cover";designs('');sync();msg.textContent=`Order sent! Your order number is ${r.id}. We'll email you to confirm it.`;msg.scrollIntoView({block:'center'})};
+const to=F.elements.email.value.trim();F.reset();clears.forEach(c=>c());$('type').value="Book, full front cover";designs('');sync();msg.textContent=`Order sent! Your order number is ${r.id}. We'll email ${to} to confirm it. If that address is wrong, please order again.`;msg.scrollIntoView({block:'center'})};
 </script></body></html>
